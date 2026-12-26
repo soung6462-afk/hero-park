@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사주 풀이 연구소</title>
+<meta name="claude:search" content="생년월일시를 넣으면 만세력으로 사주팔자, 오행, 십성, 대운, 세운을 계산하고 AI에게 붙여 넣을 사주 풀이 프롬프트를 만들어 주는 한국어 사주 앱. 평생 종합, 신년 운세, 재물, 직업, 연애, 궁합, 고민 상담을 고를 수 있다. 일월오봉도 풍경 위에 반투명 유리 카드가 놓인 화면이다. 사주 프롬프트 생성기, 만세력, 운세 앱.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Serif+KR:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<main>
+<header>
+  <h1>사주 풀이 연구소</h1>
+  <p>계산은 만세력이, 해석은 AI가 맡습니다.</p>
+</header>
+
+<div class="top">
+  <form id="form" class="glass" novalidate>
+    <h2>태어난 순간</h2>
+    <div id="me"></div>
+    <details id="partnerBox"><summary>궁합 볼 상대 추가</summary><div id="you"></div></details>
+    <details><summary>계산 기준</summary>
+      <label for="zi">밤 11시~자정 출생의 일주</label>
+      <select id="zi"><option value="midnight">자정에 날이 바뀜 (야자시 구분)</option><option value="zi">밤 11시에 날이 바뀜</option></select>
+    </details>
+    <p id="error" role="alert"></p>
+    <button class="main">사주 세우기</button>
+    <p class="small">처음 보이는 값은 예시입니다. 입력값은 이 기기에서만 계산하며 저장하지 않습니다.</p>
+  </form>
+  <section class="glass" id="chart" aria-live="polite"></section>
+</div>
+
+<section class="glass" id="flow"></section>
+
+<section class="glass" id="ask">
+  <h2>무엇이 궁금한가요</h2>
+  <div class="chips" id="topics" role="radiogroup" aria-label="상담 주제"></div>
+  <div class="row">
+    <div><label for="tone">말투</label><select id="tone"></select></div>
+    <div><label for="len">분량</label><select id="len"></select></div>
+    <div><label for="year">살펴볼 해</label><select id="year"></select></div>
+  </div>
+  <label for="question">상황이나 질문 (선택)</label>
+  <textarea id="question" rows="3" maxlength="1000" placeholder="예: 3년 다닌 회사를 옮길지 고민입니다."></textarea>
+  <label class="check"><input type="checkbox" id="birth"> 프롬프트에 생년월일도 넣기 (꺼 두면 간지와 나이만 들어갑니다)</label>
+  <button class="main" id="read" type="button" hidden>AI 풀이 바로 받기</button>
+  <p class="small" id="readNote" hidden>누르면 위 명식과 질문이 Claude에 전달됩니다.</p>
+</section>
+
+<section class="glass" id="result" hidden>
+  <h2>풀이</h2>
+  <div id="talk" aria-live="polite"></div>
+  <form id="more" hidden><label for="next">이어서 묻기</label><div class="send"><input id="next" maxlength="500" autocomplete="off"><button class="main">묻기</button></div></form>
+  <button type="button" id="stop" hidden>멈추기</button>
+</section>
+
+<section class="glass" id="prompt">
+  <div class="head"><h2>완성된 프롬프트</h2>
+    <div class="chips" role="radiogroup" aria-label="프롬프트 종류">
+      <button type="button" role="radio" data-kind="user" aria-checked="true">대화창용</button>
+      <button type="button" role="radio" data-kind="dev" aria-checked="false">앱 개발용</button>
+    </div></div>
+  <p class="small" id="kindNote"></p>
+  <pre id="out" tabindex="0" aria-label="프롬프트 본문"></pre>
+  <div class="send"><button class="main" id="copy" type="button">프롬프트 복사</button>
+  <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a></div>
+</section>
+<footer>사주 풀이는 자신을 돌아보는 참고 자료입니다. 건강, 투자, 법률 문제는 해당 전문가와 상의하세요.</footer>
+</main>
+<script src="js/vendor/lunar.js"></script>
+<script src="js/vendor/korean-lunar-calendar.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/prompt.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
