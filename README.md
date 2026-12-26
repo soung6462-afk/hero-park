@@ -32,3 +32,7 @@
 - https://youngsam.kr/chatgpt-saju-prompt/ (출력 형식, 근거 글자)
 
 외부 라이브러리: lunar-javascript, korean-lunar-calendar (MIT, `js/vendor/LICENSES.txt`)
+
+## 안드로이드 앱
+
+`android/`는 이 웹 화면을 담은 앱입니다. 인터넷 권한 없이 동작합니다. 빌드와 스토어 등록 방법은 `store/플레이스토어-등록안내.md`에 있습니다.

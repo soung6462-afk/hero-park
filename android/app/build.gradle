@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+// 서명 정보는 저장소에 올리지 않는다. android/keystore.properties 가 있을 때만 서명한다.
+def keyFile = rootProject.file('keystore.properties')
+def keys = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'kr.sajulab.reading'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'kr.sajulab.reading' // 스토어에 한 번 올리면 바꿀 수 없다
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        if (keyFile.exists()) release {
+            storeFile rootProject.file(keys.storeFile)
+            storePassword keys.storePassword
+            keyAlias keys.keyAlias
+            keyPassword keys.storePassword
+        }
+    }
+    buildTypes {
+        release { if (keyFile.exists()) signingConfig signingConfigs.release }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 저장소 맨 위의 웹 파일을 앱 자산으로 담는다
+abstract class WebAssets extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSource()
+    @OutputDirectory abstract DirectoryProperty getOutput()
+    @Inject abstract FileSystemOperations getFs()
+    @TaskAction void run() {
+        fs.sync { it.from(source.asFileTree); it.into(output); }
+    }
+}
+def web = tasks.register('webAssets', WebAssets) {
+    source.from(fileTree(rootProject.file('..')) { include 'index.html', 'privacy.html', 'css/**', 'js/**', 'fonts/**' })
+}
+androidComponents { onVariants(selector().all()) { v -> v.sources.assets.addGeneratedSourceDirectory(web) { it.output } } }

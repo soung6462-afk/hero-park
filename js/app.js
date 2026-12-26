@@ -70,7 +70,7 @@
     if (kind === 'dev') text = P.developer(topic, $('tone').value);
     else if (stale) { text = '입력이 바뀌었습니다. "사주 세우기"를 누르면 프롬프트를 새로 만듭니다.'; ok = false; }
     else try { text = userPrompt(); } catch (e) { text = e.message + ' 위의 "궁합 볼 상대 추가"를 열어 입력한 뒤 "사주 세우기"를 눌러 주세요.'; ok = false; }
-    $('out').textContent = text; $('copy').disabled = !ok; $('read').disabled = stale || (P.TOPICS[topic].pair && !partner);
+    $('out').textContent = text; $('copy').disabled = $('share').disabled = !ok; $('read').disabled = stale || (P.TOPICS[topic].pair && !partner);
     $('kindNote').textContent = kind === 'dev' ? '사주 앱을 직접 만들 때 API의 시스템 프롬프트로 씁니다. 대화창용 프롬프트의 "확정 명식" 부분을 사용자 메시지로 보내면 JSON이 돌아옵니다.' : '복사해서 Claude, ChatGPT, Gemini 대화창에 그대로 붙여 넣으세요.';
   }
   // 상대 칸을 펼치기만 하고 비워 두었으면 혼자 보는 풀이로 처리한다
@@ -97,10 +97,13 @@
   $('year').onchange = () => { draw(); refresh(); };
   $('copy').onclick = async () => {
     let msg = '복사했습니다';
-    try { await navigator.clipboard.writeText($('out').textContent); }
+    try { if (window.AndroidApp) AndroidApp.copy($('out').textContent); else await navigator.clipboard.writeText($('out').textContent); }
     catch { getSelection().selectAllChildren($('out')); msg = '본문을 선택했습니다. 직접 복사해 주세요'; }
     $('copy').textContent = msg; setTimeout(() => $('copy').textContent = '프롬프트 복사', 2500);
   };
+
+  // 안드로이드 앱에서만 켜지는 공유 기능
+  if (window.AndroidApp) { $('share').hidden = false; $('share').onclick = () => AndroidApp.share($('out').textContent); }
 
   // claude.ai 링크로 열었을 때만 켜지는 바로 풀이 기능
   let sample = null, history = [], abort = null;

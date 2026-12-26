@@ -64,3 +64,6 @@ footer{text-align:center;font-size:14px;text-shadow:0 1px 8px #06303a}
 .top:has(#partnerBox[open]){align-items:start}
 footer{justify-self:center;background:var(--glass);border-radius:14px;padding:8px 16px}
 @media(max-width:560px){#ask .row{grid-template-columns:repeat(2,minmax(0,1fr))}#ask .row>:first-child{grid-column:1/-1}}
+footer a{color:inherit;display:inline-block;padding:8px}
+button:disabled{opacity:.5;cursor:default}
+.doc{max-width:760px}.doc h1{font-size:34px}.doc h2{margin:22px 0 6px;font-size:19px}.doc p{margin:0 0 8px}.doc a{color:#ffd9b8}
